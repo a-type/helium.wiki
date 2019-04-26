@@ -27,16 +27,22 @@ We take minimalism seriously, but not that seriously. There's actually one more 
 
 ## Define your branding
 
-Somewhere near the very beginning of your application's evaluation (like, at the top of the main file), call this:
+Somewhere near the very top of your React tree, add our `BrandProvider` component.
 
 ```tsx
-import { setGlobalBrand } from 'helium';
+import { BrandProvider, BrandTheme } from 'helium';
 
-setGlobalBrand({
-  ...todo
-});
+const brand: BrandTheme = {
+  // todo
+};
+
+const App = () => (
+  <BrandProvider brand={brand}>
+    {/* the rest of your app here */
+  </BrandProvider>
+);
 ```
 
-You'll notice something if you're using an editor with TypeScript support: this 'brand config' object has a defined shape. In fact, we're very opinionated about what constitutes an effective branded theme for a component system. If our decisions don't jive with you (or your backporting a legacy system that won't fit), see [customizing branding](#nowhere).
+You'll notice something if you're using an editor with TypeScript support: this 'brand' object has a defined shape. In fact, we're very opinionated about what constitutes an effective branded theme for a component system. If our decisions don't jive with you (or your backporting a legacy system that won't fit), see [customizing branding](#nowhere).
 
 These colors and values represent high-level brand artifacts. They don't map one-to-one with any particular component. Each component can use them, though, to define its own look and feel. When you customize components, you can use them as well. We want to create a consistent, familiar palette of colors and sizes which you can refer to by name and use to streamline your path to consistency.
