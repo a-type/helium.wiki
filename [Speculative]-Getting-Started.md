@@ -38,7 +38,7 @@ const brand: BrandTheme = {
 
 const App = () => (
   <BrandProvider brand={brand}>
-    {/* the rest of your app here */
+    {/* the rest of your app here */}
   </BrandProvider>
 );
 ```
